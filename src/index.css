@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Ширина контейнера и боковой отступ растут вместе с экраном */
+  :root {
+    --max: 1180px;
+    --gx: 22px;
+    color-scheme: dark;
+  }
+  @screen xl  { :root { --max: 1240px; --gx: 28px; } }
+  @screen 2xl { :root { --max: 1340px; --gx: 32px; } }
+  @screen 3xl { :root { --max: 1520px; --gx: 40px; } }
+  @screen 4xl { :root { --max: 1840px; --gx: 56px; } }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    background: #07090d;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    margin: 0;
+    @apply bg-bg text-[#f5f7fa] font-sans leading-[1.45];
+  }
+  /* Tailwind сбрасывает жирность заголовков — возвращаем браузерную, как в исходном сайте */
+  h1, h2, h3, h4 { font-weight: 700; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid #d8ff35; outline-offset: 2px; }
+  section[id] { scroll-margin-top: 12px; }
+  details > summary::-webkit-details-marker { display: none; }
+}
